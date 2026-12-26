@@ -1,0 +1,24 @@
+{
+  "name": "knolo-parquet-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A local Knolo evidence pack and executable row-group decision lab for Parquet.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/mcp": "0.2.4",
+    "@knolo/tools": "0.2.2",
+    "@knolo/exchange": "0.1.1"
+  },
+  "scripts": {
+    "test": "node preview.mjs --check && node --test visual.test.mjs && node proof.mjs",
+    "replay": "node proof.mjs",
+    "preview": "node preview.mjs"
+  }
+}

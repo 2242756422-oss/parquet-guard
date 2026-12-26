@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230.4" viewBox="0 0 950 288" role="img" aria-labelledby="title">
+<title id="title">Widths stay in the same order. Reverse the heights and all three matches in row group 1 disappear.</title>
+<rect x="0" y="0" width="950" height="288" rx="6" fill="#f7f6f0"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="26" y="37" font-size="24" font-weight="700" fill="#132e42" text-anchor="start">Row group 1</text>
+<text x="923" y="36" font-size="18" font-weight="500" fill="#496172" text-anchor="end">Width ≥ 3840 px   and   height ≥ 2160 px</text>
+<text x="26" y="82" font-size="14" font-weight="700" fill="#496172" text-anchor="start">WIDTH</text>
+<text x="785" y="82" font-size="14" font-weight="700" fill="#496172" text-anchor="middle">BOTH</text>
+<text x="882" y="82" font-size="14" font-weight="700" fill="#496172" text-anchor="middle">ALL ROWS</text>
+<text x="195" y="82" font-size="20" font-weight="400" fill="#496172" text-anchor="middle">960</text>
+<text x="293" y="82" font-size="20" font-weight="400" fill="#496172" text-anchor="middle">1280</text>
+<text x="391" y="82" font-size="20" font-weight="400" fill="#496172" text-anchor="middle">1920</text>
+<text x="489" y="82" font-size="20" font-weight="700" fill="#132e42" text-anchor="middle">3840</text>
+<rect x="463" y="90" width="52" height="3" rx="6" fill="#132e42"/>
+<text x="587" y="82" font-size="20" font-weight="700" fill="#132e42" text-anchor="middle">4096</text>
+<rect x="561" y="90" width="52" height="3" rx="6" fill="#132e42"/>
+<text x="685" y="82" font-size="20" font-weight="700" fill="#132e42" text-anchor="middle">5120</text>
+<rect x="659" y="90" width="52" height="3" rx="6" fill="#132e42"/>
+<text x="26" y="135" font-size="19" font-weight="700" fill="#132e42" text-anchor="start">Paired</text>
+<rect x="150" y="104" width="90" height="48" rx="6" fill="#e6e9e7"/>
+<text x="195" y="135" font-size="20" font-weight="400" fill="#132e42" text-anchor="middle">540</text>
+<rect x="248" y="104" width="90" height="48" rx="6" fill="#e6e9e7"/>
+<text x="293" y="135" font-size="20" font-weight="400" fill="#132e42" text-anchor="middle">720</text>
+<rect x="346" y="104" width="90" height="48" rx="6" fill="#e6e9e7"/>
+<text x="391" y="135" font-size="20" font-weight="400" fill="#132e42" text-anchor="middle">1080</text>
+<rect x="444" y="104" width="90" height="48" rx="6" fill="#006f62"/>
+<text x="489" y="135" font-size="20" font-weight="700" fill="white" text-anchor="middle">2160</text>
+<rect x="542" y="104" width="90" height="48" rx="6" fill="#006f62"/>
+<text x="587" y="135" font-size="20" font-weight="700" fill="white" text-anchor="middle">2304</text>
+<rect x="640" y="104" width="90" height="48" rx="6" fill="#006f62"/>
+<text x="685" y="135" font-size="20" font-weight="700" fill="white" text-anchor="middle">2880</text>
+<text x="785" y="136" font-size="22" font-weight="700" fill="#006f62" text-anchor="middle">+3</text>
+<text x="882" y="137" font-size="28" font-weight="700" fill="#132e42" text-anchor="middle">7</text>
+<text x="26" y="194" font-size="19" font-weight="700" fill="#132e42" text-anchor="start">Reversed</text>
+<rect x="150" y="163" width="90" height="48" rx="6" fill="#d1e9df"/>
+<text x="195" y="194" font-size="20" font-weight="700" fill="#132e42" text-anchor="middle">2880</text>
+<rect x="248" y="163" width="90" height="48" rx="6" fill="#d1e9df"/>
+<text x="293" y="194" font-size="20" font-weight="700" fill="#132e42" text-anchor="middle">2304</text>
+<rect x="346" y="163" width="90" height="48" rx="6" fill="#d1e9df"/>
+<text x="391" y="194" font-size="20" font-weight="700" fill="#132e42" text-anchor="middle">2160</text>
+<rect x="444" y="163" width="90" height="48" rx="6" fill="#e6e9e7"/>
+<text x="489" y="194" font-size="20" font-weight="400" fill="#132e42" text-anchor="middle">1080</text>
+<rect x="542" y="163" width="90" height="48" rx="6" fill="#e6e9e7"/>
+<text x="587" y="194" font-size="20" font-weight="400" fill="#132e42" text-anchor="middle">720</text>
+<rect x="640" y="163" width="90" height="48" rx="6" fill="#e6e9e7"/>
+<text x="685" y="194" font-size="20" font-weight="400" fill="#132e42" text-anchor="middle">540</text>
+<text x="785" y="195" font-size="22" font-weight="700" fill="#006f62" text-anchor="middle">+0</text>
+<text x="882" y="196" font-size="28" font-weight="700" fill="#132e42" text-anchor="middle">4</text>
+<path d="M26 230 H924" stroke="#bdccc9"/>
+<rect x="26" y="248" width="16" height="16" rx="6" fill="#d1e9df"/>
+<text x="51" y="262" font-size="16" font-weight="500" fill="#496172" text-anchor="start">Height passes</text>
+<rect x="186" y="248" width="16" height="16" rx="6" fill="#006f62"/>
+<text x="211" y="262" font-size="16" font-weight="500" fill="#132e42" text-anchor="start">Both pass</text>
+<text x="923" y="262" font-size="17" font-weight="500" fill="#132e42" text-anchor="end">The other groups always contribute 4 matches.</text>
+</g></svg>

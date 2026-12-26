@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.parquet binary
+*.v5 binary
+*.png binary

@@ -1,0 +1,385 @@
+{
+  "fields": [
+    "width_px",
+    "height_px"
+  ],
+  "thresholds": [
+    3840,
+    2160
+  ],
+  "files": {
+    "paired": {
+      "sha256": "5d8b0cf3a3d9bbe65e673c0feb1ee24ac97f080704ea04f6fd069adc83e1952b",
+      "size": 1323,
+      "counts": [
+        0,
+        3,
+        4,
+        0
+      ],
+      "rows": [
+        [
+          [
+            960,
+            540
+          ],
+          [
+            1280,
+            720
+          ],
+          [
+            1920,
+            1080
+          ],
+          [
+            3840,
+            1200
+          ],
+          [
+            4096,
+            1440
+          ],
+          [
+            5120,
+            1600
+          ]
+        ],
+        [
+          [
+            960,
+            540
+          ],
+          [
+            1280,
+            720
+          ],
+          [
+            1920,
+            1080
+          ],
+          [
+            3840,
+            2160
+          ],
+          [
+            4096,
+            2304
+          ],
+          [
+            5120,
+            2880
+          ]
+        ],
+        [
+          [
+            3840,
+            2160
+          ],
+          [
+            null,
+            2160
+          ],
+          [
+            null,
+            2160
+          ],
+          [
+            4000,
+            2160
+          ],
+          [
+            4000,
+            2160
+          ],
+          [
+            4096,
+            2160
+          ]
+        ],
+        [
+          [
+            null,
+            540
+          ],
+          [
+            null,
+            720
+          ],
+          [
+            null,
+            1080
+          ],
+          [
+            null,
+            2160
+          ],
+          [
+            null,
+            2304
+          ],
+          [
+            null,
+            2880
+          ]
+        ]
+      ],
+      "matches": 7
+    },
+    "reversed": {
+      "sha256": "0df606eee5cf35305dbc2f2a01c0a2ac59bcf7a6cd4af31d304926fb5894e8b2",
+      "size": 1323,
+      "counts": [
+        0,
+        0,
+        4,
+        0
+      ],
+      "rows": [
+        [
+          [
+            960,
+            540
+          ],
+          [
+            1280,
+            720
+          ],
+          [
+            1920,
+            1080
+          ],
+          [
+            3840,
+            1200
+          ],
+          [
+            4096,
+            1440
+          ],
+          [
+            5120,
+            1600
+          ]
+        ],
+        [
+          [
+            960,
+            2880
+          ],
+          [
+            1280,
+            2304
+          ],
+          [
+            1920,
+            2160
+          ],
+          [
+            3840,
+            1080
+          ],
+          [
+            4096,
+            720
+          ],
+          [
+            5120,
+            540
+          ]
+        ],
+        [
+          [
+            3840,
+            2160
+          ],
+          [
+            null,
+            2160
+          ],
+          [
+            null,
+            2160
+          ],
+          [
+            4000,
+            2160
+          ],
+          [
+            4000,
+            2160
+          ],
+          [
+            4096,
+            2160
+          ]
+        ],
+        [
+          [
+            null,
+            540
+          ],
+          [
+            null,
+            720
+          ],
+          [
+            null,
+            1080
+          ],
+          [
+            null,
+            2160
+          ],
+          [
+            null,
+            2304
+          ],
+          [
+            null,
+            2880
+          ]
+        ]
+      ],
+      "matches": 4
+    }
+  },
+  "metadata_bytes": 767,
+  "trailer_bytes": 775,
+  "trailer_sha256": "bde4cb7021179730e96e03eda3c423f586a0c718c35b4c3b7b68358f0f1ecb66",
+  "plan": {
+    "fields": [
+      "width_px",
+      "height_px"
+    ],
+    "thresholds": [
+      3840,
+      2160
+    ],
+    "rows": 24,
+    "lower": 4,
+    "upper": 10,
+    "read_groups": [
+      1
+    ],
+    "groups": [
+      {
+        "rows": 6,
+        "left": {
+          "low": 960,
+          "high": 5120,
+          "nulls": 0
+        },
+        "right": {
+          "low": 540,
+          "high": 1600,
+          "nulls": 0
+        },
+        "passes": [
+          {
+            "lower": 0,
+            "upper": 6
+          },
+          {
+            "lower": 0,
+            "upper": 0
+          }
+        ],
+        "lower": 0,
+        "upper": 0,
+        "action": "skip",
+        "group": 0,
+        "chunk_bytes": 150
+      },
+      {
+        "rows": 6,
+        "left": {
+          "low": 960,
+          "high": 5120,
+          "nulls": 0
+        },
+        "right": {
+          "low": 540,
+          "high": 2880,
+          "nulls": 0
+        },
+        "passes": [
+          {
+            "lower": 0,
+            "upper": 6
+          },
+          {
+            "lower": 0,
+            "upper": 6
+          }
+        ],
+        "lower": 0,
+        "upper": 6,
+        "action": "read",
+        "group": 1,
+        "chunk_bytes": 150
+      },
+      {
+        "rows": 6,
+        "left": {
+          "low": 3840,
+          "high": 4096,
+          "nulls": 2
+        },
+        "right": {
+          "low": 2160,
+          "high": 2160,
+          "nulls": 0
+        },
+        "passes": [
+          {
+            "lower": 4,
+            "upper": 4
+          },
+          {
+            "lower": 6,
+            "upper": 6
+          }
+        ],
+        "lower": 4,
+        "upper": 4,
+        "action": "count",
+        "group": 2,
+        "chunk_bytes": 142
+      },
+      {
+        "rows": 6,
+        "left": {
+          "low": null,
+          "high": null,
+          "nulls": 6
+        },
+        "right": {
+          "low": 540,
+          "high": 2880,
+          "nulls": 0
+        },
+        "passes": [
+          {
+            "lower": 0,
+            "upper": 0
+          },
+          {
+            "lower": 0,
+            "upper": 6
+          }
+        ],
+        "lower": 0,
+        "upper": 0,
+        "action": "skip",
+        "group": 3,
+        "chunk_bytes": 102
+      }
+    ]
+  },
+  "counts_by_alignment": [
+    36,
+    324,
+    324,
+    36
+  ]
+}

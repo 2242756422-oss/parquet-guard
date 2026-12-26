@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Framecheck · A Parquet lab for Knolo</title>
+<style>
+:root{--ink:#132e42;--teal:#006f62;--paper:#f7f6f0;--rule:#bfcccf;--sienna:#a54019;--dim:#526474;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0}
+body>*{width:min(1110px,92%);margin:auto}a{color:#006355;text-decoration-thickness:1px;text-underline-offset:3px}
+header,footer,.line,.head,.controls,.tabs,.thresholds,.steppers,.nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.head,.controls,.nav{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--ink)}header strong{font:700 20px/1 var(--mono);letter-spacing:-1px}
+.brand{display:flex;align-items:center;gap:9px}.logo{width:25px;height:24px;background:repeating-linear-gradient(125deg,var(--teal) 0px 4px,transparent 4px 8px)}
+.meta,small,footer{font:12px/1.5 var(--mono);color:var(--dim)}.meta{text-transform:uppercase;letter-spacing:.09em;font-weight:600}
+main{padding-top:35px}h1,h2,p{margin:0}h1{font:normal clamp(38px,5.6vw,70px)/1.08 Georgia,serif;letter-spacing:-.047em;max-width:880px;margin:10px 0}
+h2{font-size:20px;letter-spacing:-.035em;line-height:1.25}.intro{font-size:17px;color:var(--dim);max-width:760px}
+.controls{margin-top:28px;border-block:1px solid var(--rule);padding:14px 0}.tabs{gap:5px}
+button,.button,input{font:inherit;color:inherit}
+button,.button{background:#fff;border:1px solid #a3b4bf;border-radius:5px;font-weight:600;font-size:14px;padding:8px 15px;cursor:pointer;text-decoration:none;line-height:1.4}
+button:hover,.button:hover{background:#e3f1eb;border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #e78a38;outline-offset:3px}input[type=number]{max-width:105px;background:transparent;border:0;border-bottom:1px solid var(--dim);padding:4px;font:600 16px var(--mono);border-radius:0}
+input:invalid{color:var(--sienna)}input[type=range]{width:100%;accent-color:var(--teal);margin:0;cursor:pointer}
+.thresholds{font-size:14px}.thresholds label{white-space:nowrap}
+.spread{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);margin-top:22px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:white}
+.sheet,.ledger{padding:clamp(16px,2.4vw,30px)}.ledger{background:#f0f4f3;border-left:1px solid var(--rule)}
+svg{display:block;width:100%;height:auto;overflow:visible;margin-top:10px}svg text{font:15px var(--mono);fill:var(--ink)}
+svg .hint{font-size:12px;fill:var(--dim);letter-spacing:.08em}svg .ok{fill:var(--teal);font-weight:bold}
+.badge{color:var(--teal);font:600 13px var(--mono);background:#d9f5ea;border-radius:18px;padding:5px 12px}
+.nav{margin:9px 0}.steppers{gap:4px}.steppers button{padding:4px 12px;font-size:19px}
+#file,#idx,.value,code,output,td{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#file,#idx{font-size:13px}#file{color:var(--teal);font-weight:600}
+.notes{font-size:14px;color:var(--dim);margin:12px 0 0}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:23px 0 12px}.value{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.075em;line-height:1.35;display:block}
+#actual{color:var(--teal)}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+td,th{padding:10px 3px;border-bottom:1px solid var(--rule);white-space:nowrap}th{font-size:12px;color:var(--dim);font-weight:500}th:last-child,td:last-child{text-align:right}
+.read{color:var(--sienna);font-weight:bold}.count{color:var(--teal);font-weight:bold}.skip{color:var(--dim)}
+#cache{display:block;color:var(--ink);margin-top:15px;font-size:14px;font-weight:bold}
+.deck{display:grid;grid-template-columns:1fr 1fr;gap:7%;padding:34px 0;border-bottom:1px solid var(--rule)}
+.deck h2{margin:6px 0 10px}.deck p{font-size:15px;color:var(--dim)}.hist{margin-top:15px;display:grid;gap:5px}
+.bar{display:grid;align-items:center;grid-template-columns:75px 1fr 44px;gap:10px;font:13px var(--mono)}
+.rail{background:#e1e6e5;border-radius:2px}.fill{height:13px;background:#849ba9;border-radius:2px}.current{color:var(--teal);font-weight:bold}.current .fill{background:var(--teal)}
+#browse{display:block;max-width:100%;font:13px var(--mono);margin-top:14px}#check{display:block;margin-top:12px;color:var(--teal);font-size:13px;overflow-wrap:anywhere}
+details{margin:26px 0}summary{cursor:pointer;font-weight:650}details p{margin:12px 0;max-width:820px}code{font-size:14px;overflow-wrap:anywhere}
+footer{padding:16px 0 27px;border-top:1px solid var(--ink)}[hidden]{display:none!important}
+#error{padding:10px 0 0;color:var(--sienna)}
+@media(max-width:780px){.spread,.deck{grid-template-columns:1fr}.deck{gap:30px}.ledger{border:0;border-top:1px solid var(--rule)}main{padding-top:20px}.thresholds{gap:8px}.controls{gap:14px}.sheet{padding:14px}.intro{font-size:16px}header{padding:16px 0}header .meta{font-size:10px}}
+@media(max-width:400px){.tabs button{padding:8px 9px}.thresholds input{max-width:86px}h2{font-size:18px}.badge{font-size:12px;padding:3px 7px}.meta{font-size:10px}.nav{gap:6px}.steppers button{padding:4px 8px}#idx{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="logo" aria-hidden="true"></span><strong>Framecheck</strong></div><span class="meta">Knolo &nbsp; / &nbsp; Parquet lab</span></header>
+<main>
+<div class="meta">01 &nbsp; / &nbsp; Count matching frames</div>
+<h1>Same footer, different answers.</h1>
+<p class="intro">Two Parquet files share the last 775 bytes. Only the order of six heights changes. Which rows still clear both thresholds?</p>
+<div class="controls">
+  <div class="tabs" role="group" aria-label="Row alignment">
+    <button id="paired" aria-pressed="true">Paired</button><button id="reversed" aria-pressed="false">Reversed</button><button id="shuffle">Shuffle heights</button>
+  </div>
+  <div class="thresholds">
+    <label>Width ≥ <input id="w" value="3840" type="number" required min="0" max="2147483647" step="1" aria-label="Minimum width in pixels"></label>
+    <label>Height ≥ <input id="h" value="2160" type="number" required min="0" max="2147483647" step="1" aria-label="Minimum height in pixels"></label>
+    <button id="reset">Reset</button>
+  </div>
+</div>
+<p id="error" role="alert" hidden>Enter whole pixel thresholds from 0 to 2,147,483,647 to refresh the results.</p>
+<noscript>Enable JavaScript for the simulation. You can also check the results in fixtures/report.json.</noscript>
+<div id="results">
+  <div class="spread">
+    <section class="sheet">
+      <div class="head"><h2>Group 1 · Row pairs</h2><span class="badge" id="local"></span></div>
+      <svg id="links" role="img" aria-labelledby="diagram-title diagram-desc" viewBox="0 0 465 282"></svg>
+      <input type="range" min="0" max="719" value="0" id="slide" aria-label="Height permutation">
+      <div class="nav"><span id="file"></span><div class="steppers"><span id="idx"></span><button id="prior" aria-label="Previous permutation">←</button><button id="next" aria-label="Next permutation">→</button></div></div>
+      <p class="notes">Follow each width to its height. Thick green lines pass both tests. The other 18 rows stay in place.</p>
+    </section>
+    <section class="ledger">
+      <div class="head"><h2>Whole file · 24 rows</h2><span class="meta">4 groups</span></div>
+      <div class="big" aria-live="polite" aria-atomic="true">
+        <div><span class="meta">Footer bounds</span><output class="value" id="bounds" aria-label="Footer bounds"></output></div>
+        <div><span class="meta">Row count</span><output class="value" id="actual" aria-label="Matching rows"></output></div>
+      </div>
+      <table aria-label="Footer decisions and true row counts">
+        <thead><tr><th>Group</th><th>Bounds</th><th>Action</th><th>Matches</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="notes" id="reads"></p>
+      <output id="cache"></output>
+      <p class="notes">The cache needs the exact file digest, predicate and unit. A new alignment needs a fresh decision.</p>
+    </section>
+  </div>
+  <div class="deck">
+    <section>
+      <div class="meta">02 &nbsp; / &nbsp; Enumeration</div><h2>All 720 ways to pair the rows</h2>
+      <p id="range"></p><div id="bars" class="hist"></div>
+      <p class="notes">Each bar counts permutations that give that whole-file total. The footer has no list of individual values, so its bounds can be wider.</p>
+    </section>
+    <section>
+      <div class="meta">03 &nbsp; / &nbsp; Snapshot check</div><h2>Would the cached answer apply?</h2>
+      <p>Try <a href="fixtures/paired.parquet" download>paired.parquet</a> or <a href="fixtures/reversed.parquet" download>reversed.parquet</a>. Choose a file to compare its full SHA-256 against the two recorded snapshots at the current thresholds. All bytes stay local.</p>
+      <label for="browse" class="meta" hidden>Choose a local Parquet file</label>
+      <input type="file" id="browse" aria-label="Check a local Parquet file up to 4 MiB" accept=".parquet">
+      <output id="check" role="status">Waiting for a file · 4 MiB limit</output>
+      <p class="notes">This check identifies snapshots. Use the Python reader for new files. The demo never decodes a selected file into rows.</p>
+    </section>
+  </div>
+</div>
+<details><summary>What can I verify independently?</summary>
+<p>The page simulates decisions using the extract in <a href="fixtures/report.json">report.json</a> and the allowlist in <a href="cards/snapshot.md">snapshot.md</a>. Only the first and last slider positions have materialized files.</p>
+<p>Run <code>python fixtures.py</code> to regenerate both files in a temporary directory and compare full reads with selective reads. Then run <code>npm test</code> to replay the packs and inspect the <a href="evidence/output.json">verification and citation output</a>.</p>
+<p>Knolo verifies what the agent retrieved. The Parquet checks establish the counts. An absent null count allows uncertainty even when the minimum clears the threshold.</p>
+</details>
+</main>
+<footer><a href="README.md">Reproduce locally</a><a href="evidence/pin.json">Image pin</a><a href="evidence/snapshot.json">Snapshot receipt</a><span>Offline · Apache-2.0</span></footer>
+<script id="data" type="application/json">{"report":{"fields":["width_px","height_px"],"thresholds":[3840,2160],"files":{"paired":{"sha256":"5d8b0cf3a3d9bbe65e673c0feb1ee24ac97f080704ea04f6fd069adc83e1952b","size":1323,"counts":[0,3,4,0],"rows":[[[960,540],[1280,720],[1920,1080],[3840,1200],[4096,1440],[5120,1600]],[[960,540],[1280,720],[1920,1080],[3840,2160],[4096,2304],[5120,2880]],[[3840,2160],[null,2160],[null,2160],[4000,2160],[4000,2160],[4096,2160]],[[null,540],[null,720],[null,1080],[null,2160],[null,2304],[null,2880]]],"matches":7},"reversed":{"sha256":"0df606eee5cf35305dbc2f2a01c0a2ac59bcf7a6cd4af31d304926fb5894e8b2","size":1323,"counts":[0,0,4,0],"rows":[[[960,540],[1280,720],[1920,1080],[3840,1200],[4096,1440],[5120,1600]],[[960,2880],[1280,2304],[1920,2160],[3840,1080],[4096,720],[5120,540]],[[3840,2160],[null,2160],[null,2160],[4000,2160],[4000,2160],[4096,2160]],[[null,540],[null,720],[null,1080],[null,2160],[null,2304],[null,2880]]],"matches":4}},"metadata_bytes":767,"trailer_bytes":775,"trailer_sha256":"bde4cb7021179730e96e03eda3c423f586a0c718c35b4c3b7b68358f0f1ecb66","plan":{"fields":["width_px","height_px"],"thresholds":[3840,2160],"rows":24,"lower":4,"upper":10,"read_groups":[1],"groups":[{"rows":6,"left":{"low":960,"high":5120,"nulls":0},"right":{"low":540,"high":1600,"nulls":0},"passes":[{"lower":0,"upper":6},{"lower":0,"upper":0}],"lower":0,"upper":0,"action":"skip","group":0,"chunk_bytes":150},{"rows":6,"left":{"low":960,"high":5120,"nulls":0},"right":{"low":540,"high":2880,"nulls":0},"passes":[{"lower":0,"upper":6},{"lower":0,"upper":6}],"lower":0,"upper":6,"action":"read","group":1,"chunk_bytes":150},{"rows":6,"left":{"low":3840,"high":4096,"nulls":2},"right":{"low":2160,"high":2160,"nulls":0},"passes":[{"lower":4,"upper":4},{"lower":6,"upper":6}],"lower":4,"upper":4,"action":"count","group":2,"chunk_bytes":142},{"rows":6,"left":{"low":null,"high":null,"nulls":6},"right":{"low":540,"high":2880,"nulls":0},"passes":[{"lower":0,"upper":0},{"lower":0,"upper":6}],"lower":0,"upper":0,"action":"skip","group":3,"chunk_bytes":102}]},"counts_by_alignment":[36,324,324,36]},"fact":{"sql":"width_px >= 3840 AND height_px >= 2160","unit":"pixels","counts":{"5d8b0cf3a3d9bbe65e673c0feb1ee24ac97f080704ea04f6fd069adc83e1952b":7,"0df606eee5cf35305dbc2f2a01c0a2ac59bcf7a6cd4af31d304926fb5894e8b2":4}}}</script>
+<script src="lab.js"></script>
+<script src="interactions.js"></script>
+</body>
+</html>
