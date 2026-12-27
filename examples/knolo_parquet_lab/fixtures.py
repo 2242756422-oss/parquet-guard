@@ -21,21 +21,25 @@ def write(directory):
     # Flat INT32, equal page lengths, deliberately no filename or user metadata.
     directory.mkdir(exist_ok=True, parents=True)
     for name, heights in [("paired", HEIGHT), ("reversed", HEIGHT[::-1])]:
-        groups = [
-            (WIDTH, [540, 720, 1080, 1200, 1440, 1600]),  # no tall frame
-            (WIDTH, heights),                              # ambiguous
-            ([3840, None, None, 4000, 4000, 4096], [2160] * 6),
-            ([None] * 6, HEIGHT),
-        ]
-        table = pa.table({
-            field: pa.array([v for group in groups for v in group[i]], type=pa.int32())
-            for i, field in enumerate(FIELDS)
-        })
-        pq.write_table(
-            table, directory / f"{name}.parquet", version="2.6",
-            row_group_size=6, compression="NONE", use_dictionary=False,
-            write_page_index=False, write_page_checksum=False, store_schema=False,
-        )
+        write_variant(directory / f"{name}.parquet", heights)
+
+
+def write_variant(path, heights):
+    groups = [
+        (WIDTH, [540, 720, 1080, 1200, 1440, 1600]),  # no tall frame
+        (WIDTH, heights),                              # ambiguous
+        ([3840, None, None, 4000, 4000, 4096], [2160] * 6),
+        ([None] * 6, HEIGHT),
+    ]
+    table = pa.table({
+        field: pa.array([v for group in groups for v in group[i]], type=pa.int32())
+        for i, field in enumerate(FIELDS)
+    })
+    pq.write_table(
+        table, path, version="2.6",
+        row_group_size=6, compression="NONE", use_dictionary=False,
+        write_page_index=False, write_page_checksum=False, store_schema=False,
+    )
 
 
 def tail(data):

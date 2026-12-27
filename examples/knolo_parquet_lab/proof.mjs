@@ -119,8 +119,12 @@ function resolveCount(fact, key, query = sql, unit = 'pixels') {
   return fact.counts[key];
 }
 
+function snapshotFact(card) {
+  return JSON.parse(card.split('```json\n')[1].split('\n```')[0]);
+}
+
 function checkAttachments(card) {
-  const fact = JSON.parse(card.split('```json\n')[1].split('\n```')[0]);
+  const fact = snapshotFact(card);
   const report = json(join(root, 'fixtures', 'report.json'));
   let previous;
   for (const name of ['paired', 'reversed']) {
@@ -157,6 +161,44 @@ function checkFile(folder, name) {
   return {query:prompts[name], verify, cite};
 }
 
+async function queryCard(call, name, pin) {
+  const query = prompts[name];
+  const result = await call('knolo_search', {query, imageIds:['catalog'], limit:6});
+  const hit = result.hits[0];
+  assert(hit && hit.match === 'all', 'no full match: ' + name);
+  const {objectId, imageId, stateRoot, receiptId} = hit;
+  assert.equal(stateRoot, pin.stateRoot);
+  const {content} = await call('knolo_get', {objectId, imageId, stateRoot});
+  const original = read(join(root, 'cards', name+'.md')).trim();
+  assert(content.endsWith(original), 'wrong source for ' + name);
+  return {content, objectId, imageId, receiptId};
+}
+
+// Retrieve just the two public cards the local answer tool needs. Cite the
+// fixed portable receipts after checking their hits against this live mount.
+async function evidence() {
+  const pin = json(join(bundled, 'pin.json'));
+  save(mount, configFor(bundled, join(dir, 'audit')));
+  const citations = {};
+  let fact;
+  await serve(async call => {
+    const status = await call('knolo_verify');
+    assert.equal(status.results[0].valid, true);
+    assert.equal(status.results[0].stateRoot, pin.stateRoot);
+    for (const name of ['snapshot', 'pruning']) {
+      const {content, objectId, imageId} = await queryCard(call, name, pin);
+      const {verify, cite} = checkFile(bundled, name);
+      const {receipt} = json(join(bundled, name + '.json'));
+      assert.equal(imageId, receipt.imageId);
+      assert.equal(receipt.returned.length, 1);
+      assert.equal(objectId, receipt.returned[0].objectId);
+      citations[name] = {receiptId:verify.receiptId, objectId, cite};
+      if (name === 'snapshot') fact = snapshotFact(content);
+    }
+  });
+  return {fact, citations};
+}
+
 async function capture(pin) {
   const outputs = {};
   await serve(async call => {
@@ -165,15 +207,8 @@ async function capture(pin) {
     assert.equal(verify.results[0].valid, true);
     assert.equal(verify.results[0].stateRoot, pin.stateRoot);
     assert(status);
-    for (const [name, query] of Object.entries(prompts)) {
-      const result = await call('knolo_search', {query, imageIds:['catalog'], limit:6});
-      const hit = result.hits[0];
-      assert(hit && hit.match === 'all', 'no full match: ' + name);
-      const {objectId, imageId, stateRoot, receiptId} = hit;
-      assert.equal(stateRoot, pin.stateRoot);
-      const {content} = await call('knolo_get', {objectId, imageId, stateRoot});
-      const original = read(join(root, 'cards', name+'.md')).trim();
-      assert(content.endsWith(original), 'wrong source for ' + name);
+    for (const name of names) {
+      const {content, receiptId} = await queryCard(call, name, pin);
       if (name === 'snapshot') checkAttachments(content);
       const path = join(data, name + '.json');
       run('cli', ['receipt','export',receiptId,'--config',mount,'--redact','--out',path]);
@@ -219,7 +254,7 @@ function checkPublished(pin) {
   console.log('All published receipts replayed. An incorrect root was rejected by verify and cite.');
 }
 
-try {
+async function replay() {
   const pin = build();
   console.log('Image', pin);
   await capture(pin);
@@ -230,6 +265,14 @@ try {
     for (const name of readdirSync(data)) copyFileSync(join(data, name), join(dest, name));
   } else {
     checkPublished(pin);
+  }
+}
+
+try {
+  if (process.argv[2] === '--evidence') {
+    console.log(JSON.stringify(await evidence()));
+  } else {
+    await replay();
   }
 } finally {
   rmSync(dir, {force:true, recursive:true});

@@ -6,7 +6,7 @@ One has **7** matches. The other has **4**. A cache keyed on that footer will gi
 
 ![The same six widths meet heights in two orders. Three rows pass both cutoffs when paired. None do when reversed. Four more rows always qualify in the other groups.](alignment.svg)
 
-Open **[index.html](index.html)** from a local checkout and choose **Reversed**. Move the slider one step to see why an unseen arrangement requires a fresh count. The demo runs offline from a [fixed extract](fixtures/report.json). Only the first and last positions represent materialized files.
+Open **[index.html](index.html)** from a local checkout and choose **Reversed**. Move the slider one step to see why an unseen arrangement requires a fresh count. The demo runs offline from a [fixed extract](fixtures/report.json). The checkout includes Parquet files for the first and last positions.
 
 This [Knolo Lane 3](https://github.com/HiveForensics-AI/knolo-core/issues/294) pack gives an agent six short reference cards, a read-only mount, and a test for when to withhold a number. A Knolo receipt establishes retrieval integrity. The independent Parquet reads establish the counts.
 
@@ -35,14 +35,33 @@ node_modules/.bin/knolo receipt cite evidence/snapshot.json --pack evidence/file
 
 The recorded snapshot query returns `ok=true`, `decision=allow` and `redactedCaller=true`. Its citation binds the bundle `sha256-379b6d3e64790be0f12ab46d3e393bf45dad4db477c220746a55a9b4ef05fb21` to the pin above.
 
-## Check the measurements
+## Ask the pack, then check a saved answer
 
 Use Python 3.11–3.13 in a virtual environment with the pinned PyArrow wheel.
 
 ```sh
 python -m pip install -r requirements.txt
-python -m unittest -v test_framecheck
+python -m unittest -v test_framecheck test_answer
 python fixtures.py
+out=$(mktemp -d)
+python answer.py fixtures/paired.parquet > "$out/count.json"
+python answer.py fixtures/paired.parquet --check "$out/count.json"
+python answer.py fixtures/paired.parquet --at-least 4096 2160
+```
+
+The first answer reuses **7** from the snapshot card. The check independently counts every row. Raising the width to 4096 takes the measurement path, decodes groups 1 and 2 and returns **3**. Try the following negative control. It must exit with status 2 because the body changed, even though the trailers match.
+
+```sh
+python answer.py fixtures/reversed.parquet --check "$out/count.json"
+```
+
+[answer.py](answer.py) gets the snapshot and pruning cards from the local MCP server. [proof.mjs](proof.mjs) verifies and cites the two shipped receipts and checks that the live hits have the same object IDs. Only the fixed public queries go to MCP. The JSON answer contains the file digest, predicate, unit, route, decoded group IDs, count and citations. Keep it local. The citations cover public cards. The count can be checked separately, even if a saved answer and a cached value agree on the wrong number.
+
+For another file, try `python answer.py table.parquet --fields x y --at-least 20 30 --unit mm`. Units label the numbers without converting them. Check with the same options and `--check PATH`. Use an immutable file. Hashing reads all bytes, including for a cache hit. The check decodes both columns across all groups with plain Python comparisons.
+
+## Inspect the plan
+
+```sh
 python framecheck.py fixtures/paired.parquet
 python framecheck.py fixtures/reversed.parquet --execute
 ```
@@ -56,6 +75,8 @@ python framecheck.py fixtures/reversed.parquet --execute
 
 The plan gives **[4, 10]** from conservative bounds alone. Its one uncertain group covers 150 of 544 column chunk bytes. Those are metadata sizes. Actual disk reads depend on buffering.
 Given the six individual heights, the 720 alignments yield totals of 4, 5, 6 or 7 in 36, 324, 324 and 36 cases. The footer alone does not supply those individual values.
+
+The [exhaustive test](test_answer.py) writes all 720 arrangements to one temporary path in turn. It checks that every trailer is identical, that the 720 whole-file digests differ and that the totals follow the distribution above. Two counts come from the snapshot. The other 718 require reading group 1. A separate full scan checks every answer.
 
 For another local file use `python framecheck.py file.parquet --fields x y --at-least 20 30`. Add `--execute` to decode uncertain groups. The reader assumes a stable file, truthful statistics, distinct flat signed INT32 or INT64 fields, and SQL null semantics. It rejects unsupported layouts. Output includes group statistics. Keep private data and logs local.
 
